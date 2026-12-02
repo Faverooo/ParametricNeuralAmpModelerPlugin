@@ -319,11 +319,15 @@ void ParametricNAMProcessor::getStateInformation(juce::MemoryBlock& destination)
         const juce::ScopedLock lock(getCallbackLock());
         state = parameterSnapshot ? parameterSnapshot->state.createCopy() : parameters.copyState();
         state.setProperty("modelFile", modelFile.getFullPathName(), nullptr);
-        state.setProperty("matchEnabled", levelMatch.enabled, nullptr);
-        if (levelMatch.correctionDb)
-            state.setProperty("matchDb", *levelMatch.correctionDb, nullptr);
-        else
-            state.removeProperty("matchDb", nullptr);
+        // Keep the session calibration while its model file is unavailable.
+        if (model || modelFile == juce::File{})
+        {
+            state.setProperty("matchEnabled", levelMatch.enabled, nullptr);
+            if (levelMatch.correctionDb)
+                state.setProperty("matchDb", *levelMatch.correctionDb, nullptr);
+            else
+                state.removeProperty("matchDb", nullptr);
+        }
     }
     if (auto xml = state.createXml())
         copyXmlToBinary(*xml, destination);

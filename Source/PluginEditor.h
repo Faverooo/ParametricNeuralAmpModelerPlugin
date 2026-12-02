@@ -25,7 +25,7 @@ private:
     ParametricNAMProcessor& processor;
     ParametricNAMProcessor::ModelInfo info;
     Theme theme;
-    UpdateCheck updates{"Faverooo/ParametricNeuralAmpModelerPlugin", PNAM_BUILD_VERSION};
+    UpdateCheck updates{"Faverooo/ParametricNeuralAmpModelerPlugin", PNAM_BUILD_VERSION, PNAM_IS_PRERELEASE};
     juce::TextButton updateButton;
     juce::TextButton openButton{"Load model"};
 

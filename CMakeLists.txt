@@ -2,8 +2,12 @@ cmake_minimum_required(VERSION 3.22)
 project(ParametricNAM VERSION 0.1.0 LANGUAGES C CXX)
 set(PNAM_RELEASE_TAG "" CACHE STRING "Release tag used for update notifications")
 set(PNAM_BUILD_VERSION "${PROJECT_VERSION}")
+set(PNAM_IS_PRERELEASE false)
 if(PNAM_RELEASE_TAG MATCHES "^v([0-9]+[.][0-9]+[.][0-9]+)([-+][0-9A-Za-z.+-]+)?$")
     set(PNAM_BUILD_VERSION "${CMAKE_MATCH_1}")
+    if(CMAKE_MATCH_2 MATCHES "^-")
+        set(PNAM_IS_PRERELEASE true)
+    endif()
 endif()
 
 
@@ -55,7 +59,7 @@ if(PNAM_BUILD_VST3)
         PRODUCT_NAME "ParametricNAM"
         VST3_CATEGORIES Fx Distortion)
     target_sources(ParametricNAM PRIVATE Source/PluginProcessor.cpp Source/PluginEditor.cpp)
-    target_compile_definitions(ParametricNAM PRIVATE JUCE_WEB_BROWSER=0 JUCE_USE_CURL=1 PNAM_BUILD_VERSION="${PNAM_BUILD_VERSION}" JUCE_VST3_CAN_REPLACE_VST2=0)
+    target_compile_definitions(ParametricNAM PRIVATE JUCE_WEB_BROWSER=0 JUCE_USE_CURL=1 PNAM_BUILD_VERSION="${PNAM_BUILD_VERSION}" PNAM_IS_PRERELEASE=${PNAM_IS_PRERELEASE} JUCE_VST3_CAN_REPLACE_VST2=0)
     target_link_libraries(ParametricNAM PRIVATE pnam_core juce::juce_audio_processors)
 endif()
 

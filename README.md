@@ -11,7 +11,7 @@ Play a `.pnam` guitar amp model in REAPER or another DAW with VST3 support. Each
 
 Models are separate downloads. You can make your own with [Capture](https://github.com/Faverooo/ParametricNAM-Capture) and [Training](https://github.com/Faverooo/ParametricNAM-Training). Keep a model at its original path so your DAW project can reopen it.
 
-For GitHub builds, set the `PNAM_CORE_SHA` Actions variable to the matching [Core](https://github.com/Faverooo/ParametricNeuralAmpModelerCore) commit. The workflow contains the build steps.
+GitHub builds use the [Core](https://github.com/Faverooo/ParametricNeuralAmpModelerCore) commit pinned in `.github/workflows/build.yml`. Update that pin when updating Core.
 
 ## License
 

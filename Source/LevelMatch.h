@@ -44,7 +44,9 @@ public:
         measuring = false;
         // A silent output has no meaningful gain match.
         noOutput = wetEnergy <= dryEnergy * 1.0e-12;
-        if (!noOutput)
+        if (noOutput)
+            correctionDb.reset();
+        else
         {
             const auto db = static_cast<float>(10.0 * std::log10(dryEnergy / wetEnergy));
             correctionDb = std::clamp(db, -maximumCorrectionDb, maximumCorrectionDb);

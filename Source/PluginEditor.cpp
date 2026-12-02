@@ -11,6 +11,11 @@ constexpr int maximumWidth = 1100;
 constexpr int maximumHeight = 720;
 constexpr int emptyHeight = 122;
 
+juce::String formatSignedDb(double db)
+{
+    return juce::String(db > 0 ? "+" : "") + juce::String(db, 1) + " dB";
+}
+
 int minimumHeightFor(size_t controlCount)
 {
     if (controlCount == 0)
@@ -154,10 +159,7 @@ ParametricNAMEditor::ParametricNAMEditor(ParametricNAMProcessor& owner)
     outputDial.setColour(juce::Slider::textBoxOutlineColourId, edge);
     outputAttachment = std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(
         processor.parameters, ParametricNAMProcessor::outputTrimId, outputDial);
-    outputDial.textFromValueFunction = [](double db)
-    {
-        return juce::String(db > 0 ? "+" : "") + juce::String(db, 1) + " dB";
-    };
+    outputDial.textFromValueFunction = formatSignedDb;
     outputDial.valueFromTextFunction = [](const juce::String& text) { return text.getDoubleValue(); };
     outputDial.setDoubleClickReturnValue(true, 0.0);
     outputDial.updateText();
@@ -319,7 +321,7 @@ void ParametricNAMEditor::timerCallback()
         else if (match.noOutput)
             matchText = "Output too quiet";
         else if (match.correctionDb)
-            matchText = juce::String(*match.correctionDb > 0 ? "+" : "") + juce::String(*match.correctionDb, 1) + " dB";
+            matchText = formatSignedDb(*match.correctionDb);
     }
     matchStatus.setText(matchText, juce::dontSendNotification);
 

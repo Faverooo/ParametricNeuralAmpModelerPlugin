@@ -38,6 +38,7 @@ int main()
         match.start();
         match.measure(1000, 0, 240000, 1, 48000);
         check(match.noOutput && !match.measuring, "Silent output accepted for matching");
+        check(!match.correctionDb && match.targetDb() == 0, "Failed relearn retained a stale correction");
 
         match.start();
         match.measure(1000, 0.001, 240000, 1, 48000);
